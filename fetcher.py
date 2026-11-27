@@ -231,13 +231,7 @@ def _normalize_dataframe(data):
     frame = frame.replace([np.inf, -np.inf], np.nan)
     frame = frame.dropna(subset=required)
 
-    frame = frame.loc[
-        (frame["high"] >= frame["low"]) &
-        (frame["high"] >= frame["open"]) &
-        (frame["high"] >= frame["close"]) &
-        (frame["low"] <= frame["open"]) &
-        (frame["low"] <= frame["close"])
-    ]
+    frame = frame.loc[:, frame.columns.duplicated(keep="first") == False]
 
     if not isinstance(frame.index, pd.DatetimeIndex):
         time_column = next(
