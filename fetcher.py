@@ -247,12 +247,7 @@ def _normalize_dataframe(data):
     else:
         frame.index = pd.to_datetime(frame.index, utc=True, errors="coerce")
 
-    frame = frame.loc[\~frame.index.isna()]
-    frame = frame[\~frame.index.duplicated(keep="last")]
-    frame = frame.sort_index()
-    frame.index.name = "time"
-
-    return frame[["open", "high", "low", "close", "volume"]]
+    frame = frame.loc[:, frame.columns.duplicated(keep="first") == False]
 
 
 def _validate_data(data, min_rows=30):
